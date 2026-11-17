@@ -64,9 +64,34 @@ Hiện mọi hình đều là minh hoạ vẽ bằng SVG. Cần chụp hoặc th
 - [ ] **Đo lượt truy cập:** Google Analytics hoặc Vercel Analytics.
 - [ ] **Chấm điểm bằng Lighthouse** (tốc độ, khả năng truy cập) và sửa các lỗi được báo.
 
-## 7. Ý tưởng thêm (tuỳ chọn)
+## 7. Ý tưởng để web nổi bật hơn
 
-- [ ] Nút chuyển ngôn ngữ EN / VI.
-- [ ] Mục FAQ: "Hạt có nảy mầm thật không?", "Giữ lịch được bao lâu?", ...
-- [ ] Mục cảm nhận của khách hàng (khi đã có khách thật).
-- [ ] Bộ đếm số cây đã được gieo từ lịch.
+Chỉ nên chọn 2–3 hiệu ứng làm thật kỹ, tránh làm hết khiến web chậm và rối. Mục có ⭐ là nên làm trước.
+
+### Animation
+
+- [ ] ⭐ **Từ trang lịch thành cây khi cuộn** (2–3 ngày): cuộn xuống thì các trang lịch lần lượt bị xé ra, rơi xuống đất, mầm mọc lên thành cây. Dùng làm màn mở đầu của trang.
+- [ ] **Tự tay gieo một trang** (1–2 ngày): người xem kéo trang giấy vào chậu, bấm tưới nước, cây lớn nhanh, cuối cùng hiện "You just planted a basil seed".
+- [ ] **Lịch hiện ngày hôm nay** (0,5 ngày): cuốn lịch ở hero hiện ngày thật và loại hạt của tháng này, bấm để "xé" trang hôm nay.
+- [ ] **12 tháng đổi mùa** (1–2 ngày): khi cuộn, màu nền và một cái cây phía sau đổi dần từ xuân sang đông.
+- [ ] **Vòng đời tự chạy** (0,5 ngày): một mảnh giấy nhỏ tự chạy vòng quanh 4 giai đoạn ở section Life Cycle.
+
+### Thiết kế
+
+- [ ] ⭐ **Mép giấy xé giữa các section** thay cho đường cắt thẳng.
+- [ ] **Hình minh hoạ thực vật vẽ tay** thay icon phẳng, thêm font viết tay cho vài chữ nhấn.
+- [ ] **Scan giấy hạt thật** làm texture nền.
+- [ ] **Tiếng lật giấy** khi mở lịch (chỉ phát khi người xem bấm).
+
+### Nội dung
+
+- [ ] ⭐ **"Hạt giống tháng sinh của bạn"**: chọn tháng sinh để thấy loại cây của tháng đó, ý nghĩa của nó, và một tấm thẻ để chụp đăng story.
+- [ ] **Máy tính tác động**: kéo thanh chọn số cuốn để thấy "= X tờ giấy được tái chế, Y cây được gieo". Cần số liệu thật.
+- [ ] **Video time-lapse giấy nảy mầm thật**: quay 7–10 ngày bằng điện thoại.
+- [ ] **Chiến dịch quà Tết 2027**: banner "Quà Tết xanh", lịch là món quà hợp dịp này.
+- [ ] **Câu chuyện nhóm**: "Chúng mình là sinh viên…" để web gần gũi, đáng tin hơn.
+- [ ] **Thư viện ảnh khách hàng** với hashtag #BloomCalendar (khi đã có người mua).
+- [ ] **Mục cảm nhận khách hàng** (khi đã có khách thật).
+- [ ] **Mục FAQ**: "Hạt có nảy mầm thật không?", "Giữ lịch được bao lâu?", ...
+- [ ] **Bộ đếm số cây đã được gieo** từ lịch.
+- [ ] **Nút chuyển ngôn ngữ EN / VI.**
