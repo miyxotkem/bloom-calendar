@@ -22,7 +22,4 @@ js/main.js      calendar flip, life-cycle tabs, scroll reveal, growing plant, ba
 
 ## Still to do
 
-- Replace the SVG illustrations with real product photos.
-- Confirm the size, page count and seed types (marked "to confirm").
-- Point the Buy now button and social links at real pages.
-- Replace the placeholder email and phone number.
+See [TODO.md](TODO.md): details to confirm, photos, missing features and improvements.
