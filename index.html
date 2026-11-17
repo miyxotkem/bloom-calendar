@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bloom Calendar: a calendar made from recycled seed paper. Every page can be planted.">
+<title>Bloom Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M12 21v-8"/><path d="M12 13c0-3.3 2.2-5.5 5.5-5.5 0 3.3-2.2 5.5-5.5 5.5z"/><path d="M12 15.5c0-2.8-1.8-4.5-4.5-4.5 0 2.8 1.8 4.5 4.5 4.5z"/></symbol>
+  <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L5.2 13"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.3-2.2"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.6 5.2 13l-.7 3.1"/><path d="m9.2 7.2 1.2-2.1a1.8 1.8 0 0 1 3.1 0l2.6 4.4"/><path d="m13.4 9.8 2.7-.3.4-3.2"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="9" cy="8.5" r=".9"/><circle cx="14.5" cy="11" r=".9"/><circle cx="10" cy="15.5" r=".9"/><circle cx="15" cy="17" r=".9"/></symbol>
+  <symbol id="i-plant" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5.5 20c1-3 3.3-4.5 6.5-4.5s5.5 1.5 6.5 4.5"/><path d="M12 3v9"/><path d="m8.5 8.5 3.5 3.5 3.5-3.5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M9 18.5 12 16l3 2.5"/><path d="M8 15h8a4 4 0 0 0 1.2-7.8A5.2 5.2 0 0 0 6.8 7.2 4 4 0 0 0 8 15z"/></symbol>
+  <symbol id="i-ink" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.4A4.5 4.5 0 0 1 21 18.8"/></symbol>
+  <symbol id="i-tear" viewBox="0 0 24 24"><path d="M6 3h12v7.5l-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/><path d="M6 14.5 8 16l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5V21H6z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6"/><path d="m6.5 11 5.5-5.5 5.5 5.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home"><svg class="icon"><use href="#i-sprout"/></svg>BLOOM CALENDAR</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#product">Our Product</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1. HOME -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow">Recycled seed-paper calendar</span>
+      <h1>A Calendar That Grows Beyond Time</h1>
+      <p class="lead">A sustainable calendar made from recycled paper and embedded with seeds, giving every page a second life.</p>
+      <p class="slogan">Every Ending Is a New Beginning.</p>
+      <div class="actions">
+        <a class="btn" href="#about">Explore our story</a>
+        <button class="btn ghost" type="button" id="openBtn">Open the calendar</button>
+      </div>
+    </div>
+
+    <div class="table" id="calTable">
+      <svg class="deco l1" viewBox="0 0 100 60" aria-hidden="true"><path d="M2 30C25 2 70 0 98 30 70 60 25 58 2 30z" fill="#4F7A5C"/><path d="M2 30h96" stroke="#3A6047" stroke-width="1.5"/><path d="M30 30l12-12M50 30l12-13M30 30l12 12M50 30l12 13" stroke="#3A6047" stroke-width="1"/></svg>
+      <svg class="deco l2" viewBox="0 0 100 60" aria-hidden="true"><path d="M2 30C25 2 70 0 98 30 70 60 25 58 2 30z" fill="#7FA486"/><path d="M2 30h96" stroke="#5E8667" stroke-width="1.5"/></svg>
+      <svg class="deco f1" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F7F3EA"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="20" r="8"/><circle cx="20" cy="31" r="8"/><circle cx="9" cy="20" r="8"/></g><circle cx="20" cy="20" r="6" fill="#E9B949"/></svg>
+      <svg class="deco f2" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F4C9C0"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="20" r="8"/><circle cx="20" cy="31" r="8"/><circle cx="9" cy="20" r="8"/></g><circle cx="20" cy="20" r="6" fill="#F7F3EA"/></svg>
+
+      <div class="cal" id="cal" role="button" tabindex="0" aria-label="Open the calendar" aria-pressed="false">
+        <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="page last" data-month="2" data-seed="marigold"></div>
+        <svg class="sprout" viewBox="0 0 100 110" aria-hidden="true">
+          <ellipse cx="50" cy="104" rx="30" ry="6" fill="#8C6440" opacity=".5"/>
+          <path d="M50 104C50 80 48 62 52 40" stroke="#315C45" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M51 58C30 60 16 48 12 28c22-2 36 10 39 30z" fill="#6E9B77"/>
+          <path d="M52 44c4-22 22-34 42-32-2 22-20 34-42 32z" fill="#4F7A5C"/>
+        </svg>
+        <div class="page flip p2" data-month="1" data-seed="microgreen"></div>
+        <div class="page flip p1" data-month="0" data-seed="basil"></div>
+        <div class="page flip cover">
+          <div class="brand"><svg class="icon"><use href="#i-sprout"/></svg>Bloom<br>Calendar</div>
+          <small>2027 · Plant every page</small>
+        </div>
+      </div>
+      <span class="hint" id="hint">Tap the calendar to open it</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section class="band-mint" id="about">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">About the product</span>
+      <h2>More Than Just a Calendar.</h2>
+      <p class="lead">BLOOM CALENDAR is a calendar made from recycled paper blended with plant seeds. Instead of ending up as waste once its days are over, every page can be planted and grow into new seedlings.</p>
+    </div>
+    <div class="about-grid">
+      <figure class="shot reveal">
+        <div class="frame">
+          <svg viewBox="0 0 400 340" aria-hidden="true">
+            <rect width="400" height="340" fill="#F2EBDD"/>
+            <rect x="110" y="48" width="180" height="230" rx="8" fill="#315C45"/>
+            <g fill="#BFC4C0"><rect x="128" y="38" width="6" height="20" rx="3"/><rect x="158" y="38" width="6" height="20" rx="3"/><rect x="188" y="38" width="6" height="20" rx="3"/><rect x="218" y="38" width="6" height="20" rx="3"/><rect x="248" y="38" width="6" height="20" rx="3"/></g>
+            <path d="M200 150c0-22 14-36 34-36 0 20-14 36-34 36zM200 162c0-16-10-26-26-26 0 16 10 26 26 26z" fill="#A3BFA5"/><path d="M200 175v-28" stroke="#A3BFA5" stroke-width="3"/>
+            <text x="200" y="212" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="22" fill="#F2EBDD">Bloom Calendar</text>
+            <text x="200" y="236" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" letter-spacing="3" fill="#A3BFA5">2027</text>
+            <path d="M40 300C70 270 110 275 120 300 90 322 60 320 40 300z" fill="#6E9B77"/>
+          </svg>
+        </div>
+        <figcaption><b>The finished calendar</b>Recycled paper cover, spiral binding, 12 months.</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame">
+          <svg viewBox="0 0 400 340" aria-hidden="true">
+            <defs><pattern id="fib" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M3 8q8 3 14-2M22 30q6 5 15 1M10 24q4-6 11-5" stroke="#CDBFA4" stroke-width="1" fill="none"/></pattern></defs>
+            <rect width="400" height="340" fill="#EFE6D3"/><rect width="400" height="340" fill="url(#fib)"/>
+            <g fill="#7A5A35"><ellipse cx="80" cy="70" rx="7" ry="4" transform="rotate(30 80 70)"/><ellipse cx="190" cy="110" rx="8" ry="4.5" transform="rotate(-20 190 110)"/><ellipse cx="300" cy="60" rx="6" ry="3.5"/><ellipse cx="120" cy="200" rx="7" ry="4" transform="rotate(60 120 200)"/><ellipse cx="250" cy="220" rx="8" ry="4.5" transform="rotate(10 250 220)"/><ellipse cx="340" cy="170" rx="6" ry="3.5" transform="rotate(-40 340 170)"/><ellipse cx="60" cy="290" rx="7" ry="4"/><ellipse cx="200" cy="300" rx="6" ry="3.5" transform="rotate(45 200 300)"/><ellipse cx="330" cy="290" rx="7" ry="4" transform="rotate(-15 330 290)"/></g>
+            <g fill="#3D2A16" opacity=".8"><circle cx="150" cy="40" r="2.5"/><circle cx="240" cy="160" r="2.5"/><circle cx="40" cy="160" r="2.5"/><circle cx="290" cy="120" r="2"/><circle cx="160" cy="260" r="2.5"/><circle cx="370" cy="240" r="2"/></g>
+            <circle cx="215" cy="175" r="70" fill="none" stroke="#315C45" stroke-width="3" stroke-dasharray="4 7"/>
+          </svg>
+        </div>
+        <figcaption><b>Seed paper up close</b>The seeds sit right in the paper fibres, where you can see and feel them.</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame">
+          <svg viewBox="0 0 400 340" aria-hidden="true">
+            <rect width="400" height="340" fill="#DDEBDD"/>
+            <path d="M90 40h220v190l-18 10-20-10-22 12-18-12-20 10-22-10-20 12-22-10-20 8-18-10z" fill="#F2EBDD"/>
+            <text x="110" y="78" font-family="Playfair Display, Georgia, serif" font-size="22" fill="#315C45">March</text>
+            <g fill="#56685C" font-family="Poppins, sans-serif" font-size="11">
+              <text x="110" y="110">1</text><text x="140" y="110">2</text><text x="170" y="110">3</text><text x="200" y="110">4</text><text x="230" y="110">5</text><text x="260" y="110">6</text>
+              <text x="110" y="136">8</text><text x="140" y="136">9</text><text x="166" y="136">10</text><text x="196" y="136">11</text><text x="226" y="136">12</text><text x="256" y="136">13</text>
+            </g>
+            <g stroke="#A0522D" stroke-width="1.6"><path d="M106 100l14 14M120 100l-14 14M136 100l14 14M150 100l-14 14M166 100l14 14M180 100l-14 14"/></g>
+            <rect x="60" y="270" width="280" height="40" rx="8" fill="#8C6440"/>
+            <g><path d="M140 272v-24" stroke="#315C45" stroke-width="3"/><path d="M140 252c-12 0-20-8-20-18 12 0 20 8 20 18zM140 256c10 0 18-8 18-18-10 0-18 8-18 18z" fill="#4F7A5C"/></g>
+            <g><path d="M260 272v-16" stroke="#315C45" stroke-width="3"/><path d="M260 258c-9 0-14-6-14-13 9 0 14 6 14 13zM260 260c8 0 13-6 13-13-8 0-13 6-13 13z" fill="#6E9B77"/></g>
+          </svg>
+        </div>
+        <figcaption><b>A page after use</b>When the month ends, tear the page off and plant it.</figcaption>
+      </figure>
+    </div>
+    <p class="big-quote reveal">“We don’t just count the days. We create new beginnings.”</p>
+  </div>
+</section>
+
+<!-- 3. PRODUCT -->
+<section id="product">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Product details</span>
+      <h2>What’s inside every page</h2>
+    </div>
+    <div class="product">
+      <div class="product-art reveal">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <rect width="400" height="400" fill="#DDEBDD"/>
+          <rect x="60" y="250" width="280" height="110" rx="10" fill="#C9AE84"/><rect x="60" y="250" width="280" height="22" fill="#B89A6C"/>
+          <text x="200" y="320" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" letter-spacing="4" fill="#6B5233">PLASTIC-FREE BOX</text>
+          <g transform="rotate(-6 200 160)">
+            <rect x="105" y="60" width="190" height="230" rx="8" fill="#F2EBDD" stroke="#D8CBB0"/>
+            <g fill="#BFC4C0"><rect x="122" y="50" width="6" height="20" rx="3"/><rect x="152" y="50" width="6" height="20" rx="3"/><rect x="182" y="50" width="6" height="20" rx="3"/><rect x="212" y="50" width="6" height="20" rx="3"/><rect x="242" y="50" width="6" height="20" rx="3"/><rect x="272" y="50" width="6" height="20" rx="3"/></g>
+            <text x="125" y="105" font-family="Playfair Display, Georgia, serif" font-size="24" fill="#315C45">January</text>
+            <g fill="#A3BFA5"><rect x="125" y="125" width="150" height="2"/></g>
+            <g fill="#56685C" opacity=".55"><circle cx="135" cy="150" r="4"/><circle cx="160" cy="150" r="4"/><circle cx="185" cy="150" r="4"/><circle cx="210" cy="150" r="4"/><circle cx="235" cy="150" r="4"/><circle cx="260" cy="150" r="4"/><circle cx="135" cy="175" r="4"/><circle cx="160" cy="175" r="4"/><circle cx="185" cy="175" r="4"/><circle cx="210" cy="175" r="4"/><circle cx="235" cy="175" r="4"/><circle cx="260" cy="175" r="4"/><circle cx="135" cy="200" r="4"/><circle cx="160" cy="200" r="4"/><circle cx="185" cy="200" r="4"/><circle cx="210" cy="200" r="4"/><circle cx="235" cy="200" r="4"/><circle cx="260" cy="200" r="4"/></g>
+            <path d="M200 270v-30" stroke="#315C45" stroke-width="3"/><path d="M200 246c-12 0-20-8-20-18 12 0 20 8 20 18zM200 250c10 0 18-8 18-18-10 0-18 8-18 18z" fill="#4F7A5C"/>
+          </g>
+        </svg>
+      </div>
+      <div class="reveal">
+        <div class="parts">
+          <div class="part"><svg class="icon"><use href="#i-recycle"/></svg><b>Recycled paper</b><p>Made from paper that has already been used once.</p></div>
+          <div class="part"><svg class="icon"><use href="#i-sprout"/></svg><b>Natural seeds</b><p>Seeds are pressed right into the paper.</p></div>
+          <div class="part"><svg class="icon"><use href="#i-ink"/></svg><b>Eco-friendly ink</b><p>Ink chosen for its eco-friendly origin and properties.</p></div>
+          <div class="part"><svg class="icon"><use href="#i-box"/></svg><b>Sustainable packaging</b><p>Minimal plastic, with recycled materials first.</p></div>
+        </div>
+        <table class="specs">
+          <tr><th scope="row">Size</th><td>A5 · 14.8 × 21 cm <span class="tbd">to confirm</span></td></tr>
+          <tr><th scope="row">Pages</th><td>13 pages (1 cover + 12 months) <span class="tbd">to confirm</span></td></tr>
+          <tr><th scope="row">Seed types</th><td>Basil, microgreens, marigold <span class="tbd">to confirm</span></td></tr>
+          <tr><th scope="row">Storage</th><td>Keep in a dry place away from moisture and direct sun so the seeds don’t sprout early.</td></tr>
+        </table>
+        <div class="price">
+          <div><small>Basic Calendar</small><strong>89,000 VND</strong></div>
+          <a class="btn" href="#contact">Buy now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. LIFE CYCLE -->
+<section class="band-paper" id="cycle">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">The life cycle</span>
+      <h2>One page, four lives</h2>
+      <p class="lead">Tap each stage to see how the calendar moves through its life cycle.</p>
+    </div>
+    <div class="cycle">
+      <div class="ring reveal">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#A3BFA5"/></marker></defs>
+          <circle cx="50" cy="50" r="36.5" fill="none" stroke="#A3BFA5" stroke-width=".8" stroke-dasharray="2 2.4"/>
+          <path d="M66 18.5A36.5 36.5 0 0 1 81.5 34" fill="none" stroke="#A3BFA5" stroke-width="1.2" marker-end="url(#ah)"/>
+          <path d="M81.5 66A36.5 36.5 0 0 1 66 81.5" fill="none" stroke="#A3BFA5" stroke-width="1.2" marker-end="url(#ah)"/>
+          <path d="M34 81.5A36.5 36.5 0 0 1 18.5 66" fill="none" stroke="#A3BFA5" stroke-width="1.2" marker-end="url(#ah)"/>
+          <path d="M18.5 34A36.5 36.5 0 0 1 34 18.5" fill="none" stroke="#A3BFA5" stroke-width="1.2" marker-end="url(#ah)"/>
+        </svg>
+        <div class="core">Every ending<br>is a new<br>beginning</div>
+        <button class="node n1" type="button" data-i="0" aria-pressed="true"><svg class="icon"><use href="#i-recycle"/></svg>RECYCLE</button>
+        <button class="node n2" type="button" data-i="1" aria-pressed="false"><svg class="icon"><use href="#i-paper"/></svg>CREATE</button>
+        <button class="node n3" type="button" data-i="2" aria-pressed="false"><svg class="icon"><use href="#i-plant"/></svg>PLANT</button>
+        <button class="node n4" type="button" data-i="3" aria-pressed="false"><svg class="icon"><use href="#i-tree"/></svg>GROW</button>
+      </div>
+      <div class="stage reveal" id="stage" aria-live="polite">
+        <div class="art"><svg class="icon" id="stageIcon"><use href="#i-recycle"/></svg></div>
+        <span class="num" id="stageNum">01</span>
+        <h3 id="stageTitle">Recycle</h3>
+        <p id="stageText">Old paper is collected and processed into recycled paper pulp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHY -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Why choose Bloom Calendar?</span>
+      <h2>Small paper, real difference</h2>
+    </div>
+    <div class="why">
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-globe"/></svg></span><h3>Environmental Protection</h3><p>Reuses paper that has already served its purpose, cutting paper waste and the need for new raw materials.</p></article>
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-recycle"/></svg></span><h3>Promoting Recycling</h3><p>Encourages recycling habits and responsible use of resources.</p></article>
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-tree"/></svg></span><h3>A Second Life for Paper</h3><p>Instead of becoming waste, the paper becomes a place for seeds to grow.</p></article>
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Meaningful Lifestyle</h3><p>Turns checking the date into a daily chance to live a little greener.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. IMPACT -->
+<section class="band-mint" id="impact">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Our environmental impact</span>
+      <h2>What one calendar changes</h2>
+    </div>
+    <div class="impact">
+      <div class="reveal">
+        <h3><svg class="icon"><use href="#i-leaf"/></svg>Environmental Impact</h3>
+        <ul>
+          <li><svg class="icon"><use href="#i-check"/></svg>Less paper thrown away.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>More materials reused.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Greater awareness of protecting natural resources.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>More chances to plant greenery.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3><svg class="icon"><use href="#i-people"/></svg>Social Impact</h3>
+        <ul>
+          <li><svg class="icon"><use href="#i-check"/></svg>Builds habits of sorting and recycling waste.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Carries the message of environmental protection to students.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Turns small actions into responsible everyday habits.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Brings the community into green activities.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="big-quote reveal">“Small actions today can create a greener tomorrow.”</p>
+  </div>
+</section>
+
+<!-- 7. HOW TO PLANT -->
+<section id="plant">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">How to plant</span>
+      <h2>From page to plant in four steps</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-tear"/></svg></div><h3>Tear</h3><p>Tear a used calendar page into small pieces.</p></li>
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-drop"/></svg></div><h3>Soak</h3><p>Moisten the paper as the seed guide suggests.</p></li>
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-plant"/></svg></div><h3>Plant</h3><p>Lay the paper on soil and cover it with a thin layer.</p></li>
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-sprout"/></svg></div><h3>Grow</h3><p>Water and care for it until the seeds sprout.</p></li>
+    </ol>
+    <div class="journey reveal">
+      <details>
+        <summary><span class="btn">Start your green journey <svg class="icon"><use href="#i-arrow"/></svg></span></summary>
+        <div class="guide">
+          <p><b>Pot:</b> a small pot or seed tray with drainage holes and loose soil.</p>
+          <p><b>Soak:</b> soak the paper pieces in clean water for about 1–2 hours before planting.</p>
+          <p><b>Cover:</b> about 0.5 cm of soil, pressed down gently.</p>
+          <p><b>Care:</b> keep the soil moist and place it in soft sunlight; sprouts usually appear in 5–10 days depending on the seed.</p>
+          <p class="eyebrow" style="margin-top:6px">Sample content, adjust for the actual seeds</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 8. CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#home"><svg class="icon"><use href="#i-sprout"/></svg>BLOOM CALENDAR</a>
+        <h2>Let your days grow into something green.</h2>
+        <div class="actions" style="margin-top:24px">
+          <button class="btn" type="button" id="buyBtn">Buy now · 89,000 VND</button>
+        </div>
+        <p class="note" id="buyNote" aria-live="polite"></p>
+      </div>
+      <dl>
+        <div><dt>Address</dt><dd>593 Binh Duong Boulevard</dd></div>
+        <div><dt>Email</dt><dd>khongcoemail@gmail.com</dd></div>
+        <div><dt>Phone</dt><dd>123456789</dd></div>
+      </dl>
+      <div>
+        <dl><div><dt>Follow us</dt></div></dl>
+        <div class="socials" style="margin-top:12px">
+          <a href="#contact">Facebook</a><a href="#contact">Instagram</a><a href="#contact">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© 2027 Bloom Calendar · Every Ending Is a New Beginning.</p>
+  </div>
+</footer>
+
+<!-- Growing plant: stem and leaves follow scroll progress -->
+<svg class="grower" viewBox="0 0 64 240" aria-hidden="true">
+  <path id="stem" d="M32 226C28 190 37 160 32 125S27 60 32 24" fill="none" stroke="#315C45" stroke-width="3" stroke-linecap="round"/>
+  <path class="leaf r" data-at=".15" d="M33 196c8-12 20-14 28-10-6 11-17 14-28 10z" fill="#6E9B77"/>
+  <path class="leaf lft" data-at=".32" d="M33 160c-8-12-20-14-29-10 6 11 18 14 29 10z" fill="#4F7A5C"/>
+  <path class="leaf r" data-at=".5" d="M32 122c8-12 20-14 28-10-6 11-17 14-28 10z" fill="#6E9B77"/>
+  <path class="leaf lft" data-at=".68" d="M31 84c-8-12-20-14-28-10 6 11 17 14 28 10z" fill="#4F7A5C"/>
+  <g class="bloom" data-at=".9"><g fill="#F7F3EA"><circle cx="32" cy="14" r="7"/><circle cx="42" cy="24" r="7"/><circle cx="32" cy="34" r="7"/><circle cx="22" cy="24" r="7"/></g><circle cx="32" cy="24" r="5" fill="#E9B949"/></g>
+  <path d="M14 226h36l-4 14H18z" fill="#A97C52"/>
+</svg>
+
+<button class="top" id="toTop" type="button" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
