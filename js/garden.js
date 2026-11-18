@@ -45,9 +45,9 @@
 
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = window.innerWidth;
+    // canvas CSS width is 100% of the viewport minus the scrollbar, so draw in that same width
+    W = docW = document.documentElement.clientWidth;
     H = window.innerHeight;
-    docW = document.documentElement.clientWidth;
     cv.width = W * dpr;
     cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
