@@ -31,6 +31,8 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
 </svg>
 
+<canvas id="garden" aria-hidden="true"></canvas>
+
 <header>
   <div class="wrap">
     <a class="logo" href="#home"><svg class="icon"><use href="#i-sprout"/></svg>BLOOM CALENDAR</a>
@@ -55,6 +57,7 @@
       <h1>A Calendar That Grows Beyond Time</h1>
       <p class="lead">A sustainable calendar made from recycled paper and embedded with seeds, giving every page a second life.</p>
       <p class="slogan">Every Ending Is a New Beginning.</p>
+      <p class="sow-hint">Click or tap any empty spot on this page to sow seeds.</p>
       <div class="actions">
         <a class="btn" href="#about">Explore our story</a>
         <button class="btn ghost" type="button" id="openBtn">Open the calendar</button>
@@ -269,6 +272,7 @@
       </div>
     </div>
     <p class="big-quote reveal">“Small actions today can create a greener tomorrow.”</p>
+    <p class="garden-line reveal">You have planted <b id="gardenCount2">0</b> seeds on this page. One Bloom Calendar plants twelve real ones.</p>
   </div>
 </section>
 
@@ -329,19 +333,15 @@
   </div>
 </footer>
 
-<!-- Growing plant: stem and leaves follow scroll progress -->
-<svg class="grower" viewBox="0 0 64 240" aria-hidden="true">
-  <path id="stem" d="M32 226C28 190 37 160 32 125S27 60 32 24" fill="none" stroke="#315C45" stroke-width="3" stroke-linecap="round"/>
-  <path class="leaf r" data-at=".15" d="M33 196c8-12 20-14 28-10-6 11-17 14-28 10z" fill="#6E9B77"/>
-  <path class="leaf lft" data-at=".32" d="M33 160c-8-12-20-14-29-10 6 11 18 14 29 10z" fill="#4F7A5C"/>
-  <path class="leaf r" data-at=".5" d="M32 122c8-12 20-14 28-10-6 11-17 14-28 10z" fill="#6E9B77"/>
-  <path class="leaf lft" data-at=".68" d="M31 84c-8-12-20-14-28-10 6 11 17 14 28 10z" fill="#4F7A5C"/>
-  <g class="bloom" data-at=".9"><g fill="#F7F3EA"><circle cx="32" cy="14" r="7"/><circle cx="42" cy="24" r="7"/><circle cx="32" cy="34" r="7"/><circle cx="22" cy="24" r="7"/></g><circle cx="32" cy="24" r="5" fill="#E9B949"/></g>
-  <path d="M14 226h36l-4 14H18z" fill="#A97C52"/>
-</svg>
+<div class="tally" aria-live="polite">
+  <span><b id="gardenCount">0</b><span class="tally-label"> plants in your garden</span></span>
+  <button type="button" id="gardenSow">Sow</button>
+  <button type="button" id="gardenClear">Clear</button>
+</div>
 
 <button class="top" id="toTop" type="button" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
 
 <script src="js/main.js"></script>
+<script src="js/garden.js"></script>
 </body>
 </html>

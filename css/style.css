@@ -207,14 +207,17 @@ footer .btn:hover { background: var(--sage); border-color: var(--sage); color: #
 .reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1); }
 .js .reveal.pending { opacity: .2; transform: translateY(32px); }
 
-/* Growing plant on the page edge */
-.grower { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 64px; z-index: 15; pointer-events: none; }
-.grower .leaf { transform-box: fill-box; transform: scale(0); transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
-.grower .leaf.r { transform-origin: 0% 100%; } .grower .leaf.lft { transform-origin: 100% 100%; }
-.grower .leaf.on { transform: scale(1); }
-.grower .bloom { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
-.grower .bloom.on { transform: scale(1); }
-@media (max-width: 1259px) { .grower { display: none; } }
+/* Seed Garden layering and components */
+#garden { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+main > section > .wrap { position: relative; z-index: 2; }
+.sow-hint { font-size: .9rem; color: var(--forest); font-weight: 500; }
+.garden-line { text-align: center; color: var(--muted); margin-top: 16px; }
+.garden-line b { color: var(--forest); font-variant-numeric: tabular-nums; }
+.tally { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 15; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 10px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.tally b { font-family: var(--font-display); color: var(--forest); font-size: 1.15rem; }
+.tally button { border: 1.5px solid var(--sage); background: transparent; color: var(--forest); border-radius: 999px; padding: 6px 12px; font: 500 .78rem/1 var(--font-body); cursor: pointer; transition: background .2s; }
+.tally button:hover { background: var(--mint); }
+@media (max-width: 520px) { .tally .tally-label { display: none; } }
 
 /* Back to top leaf */
 .top { position: fixed; right: max(20px, calc(env(safe-area-inset-right, 0px) + 12px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 15; width: 54px; height: 54px; border: 0; border-radius: 4px 50%; background: var(--forest); color: var(--white); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 20px rgba(49,92,69,.3); transition: opacity .3s, transform .3s, background .3s; opacity: 0; transform: translateY(16px) rotate(0); pointer-events: none; }

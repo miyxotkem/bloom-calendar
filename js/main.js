@@ -55,15 +55,9 @@ if ('IntersectionObserver' in window) {
   });
 }
 
-// Growing plant + back to top
-const stem = document.getElementById('stem'), len = stem.getTotalLength();
-stem.style.strokeDasharray = len;
-const parts = document.querySelectorAll('.grower [data-at]'), toTop = document.getElementById('toTop');
+// Back to top
+const toTop = document.getElementById('toTop');
 function onScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const p = max > 0 ? Math.min(1, scrollY / max) : 0;
-  stem.style.strokeDashoffset = len * (1 - Math.max(.04, p));
-  parts.forEach(el => el.classList.toggle('on', p >= +el.dataset.at));
   toTop.classList.toggle('show', scrollY > innerHeight * .8);
 }
 addEventListener('scroll', onScroll, { passive: true });
