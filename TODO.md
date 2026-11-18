@@ -52,7 +52,7 @@ Hiện mọi hình đều là minh hoạ vẽ bằng SVG. Cần chụp hoặc th
 - [ ] **Menu trên điện thoại:** hiện các mục nằm thành một hàng phải cuộn ngang. Nên đổi thành nút menu (hamburger).
 - [ ] **Hero trên laptop màn hình thấp:** hình nằm trên cùng nên tiêu đề có thể bị đẩy xuống gần mép dưới. Cân nhắc thu nhỏ hình.
 - [ ] **Hiệu ứng mở lịch:** hiện chỉ lật 3 trang. Có thể thêm trang hoặc thêm âm thanh lật giấy.
-- [ ] **Cây lớn dần khi cuộn:** chỉ hiện trên màn hình rộng từ 1260px trở lên. Cần tìm vị trí khác để màn hình nhỏ cũng thấy.
+- [x] **Cây lớn dần khi cuộn:** chỉ hiện trên màn hình rộng từ 1260px trở lên. Cần tìm vị trí khác để màn hình nhỏ cũng thấy (đã thay bằng Seed Garden).
 - [ ] **Độ tương phản:** kiểm tra lại chữ trên nút màu xanh sage cho người khó nhìn.
 - [ ] **Thử trên thiết bị thật:** chưa ai mở thử trên điện thoại, Safari (iPhone) và các trình duyệt khác.
 
@@ -70,6 +70,7 @@ Chỉ nên chọn 2–3 hiệu ứng làm thật kỹ, tránh làm hết khiến
 
 ### Animation
 
+- [x] **Seed Garden** trên trang chính: bấm để gieo hạt, cây được lưu lại.
 - [ ] ⭐ **Từ trang lịch thành cây khi cuộn** (2–3 ngày): cuộn xuống thì các trang lịch lần lượt bị xé ra, rơi xuống đất, mầm mọc lên thành cây. Dùng làm màn mở đầu của trang.
 - [ ] **Tự tay gieo một trang** (1–2 ngày): người xem kéo trang giấy vào chậu, bấm tưới nước, cây lớn nhanh, cuối cùng hiện "You just planted a basil seed".
 - [ ] **Lịch hiện ngày hôm nay** (0,5 ngày): cuốn lịch ở hero hiện ngày thật và loại hạt của tháng này, bấm để "xé" trang hôm nay.

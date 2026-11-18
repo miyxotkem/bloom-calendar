@@ -17,7 +17,8 @@ npx serve .
 ```
 index.html      8 sections: Home, About, Product, Life Cycle, Benefits, Impact, How to Plant, Contact
 css/style.css   colors, fonts and layout
-js/main.js      calendar flip, life-cycle tabs, scroll reveal, growing plant, back-to-top
+js/main.js      calendar flip, life-cycle tabs, scroll reveal, back-to-top
+js/garden.js    Seed Garden: click anywhere to sow seeds that grow and stay
 ```
 
 ## Still to do
