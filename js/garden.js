@@ -19,9 +19,14 @@
     const sectionEls = document.querySelectorAll('main > section');
     for (let i = 0; i < sectionEls.length; i++) {
       const rect = sectionEls[i].getBoundingClientRect();
+      // an open guide makes its section taller; leave it out so plants stay put when it opens
+      let extra = 0;
+      sectionEls[i].querySelectorAll('details[open] > :not(summary)').forEach(el => {
+        extra += el.offsetHeight + parseFloat(getComputedStyle(el).marginTop);
+      });
       bands.push({
         top: rect.top + scY,
-        height: rect.height
+        height: rect.height - extra
       });
     }
   }

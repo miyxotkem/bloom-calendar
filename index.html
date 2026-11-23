@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Bloom Calendar: a calendar made from recycled seed paper. Every page can be planted.">
+<meta name="description" content="Bloom Calendar: lịch làm từ giấy tái chế có chứa hạt giống. Mỗi trang giấy đều có thể gieo trồng.">
 <title>Bloom Calendar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,18 +33,22 @@
 
 <canvas id="garden" aria-hidden="true"></canvas>
 
+<!-- Translation: Vietnamese is the default text; data-en holds the English (innerHTML), data-en-label the English aria-label. -->
 <header>
   <div class="wrap">
     <a class="logo" href="#home"><svg class="icon"><use href="#i-sprout"/></svg>BLOOM CALENDAR</a>
-    <nav aria-label="Main navigation">
+    <nav aria-label="Menu chính" data-en-label="Main navigation">
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#product">Our Product</a></li>
-        <li><a href="#benefits">Benefits</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-en="About Us">Về chúng tôi</a></li>
+        <li><a href="#product" data-en="Our Product">Sản phẩm</a></li>
+        <li><a href="#cycle" data-en="Life Cycle">Vòng đời</a></li>
+        <li><a href="#benefits" data-en="Benefits">Lợi ích</a></li>
+        <li><a href="#impact" data-en="Impact">Tác động</a></li>
+        <li><a href="#plant" data-en="How to Plant">Cách gieo trồng</a></li>
+        <li><a href="#contact" data-en="Contact">Liên hệ</a></li>
       </ul>
     </nav>
+    <button class="lang" id="langBtn" type="button" lang="en" aria-label="Switch to English">EN</button>
   </div>
 </header>
 
@@ -53,14 +57,13 @@
 <section class="hero" id="home">
   <div class="wrap">
     <div class="hero-text">
-      <span class="eyebrow">Recycled seed-paper calendar</span>
-      <h1>A Calendar That Grows Beyond Time</h1>
-      <p class="lead">A sustainable calendar made from recycled paper and embedded with seeds, giving every page a second life.</p>
-      <p class="slogan">Every Ending Is a New Beginning.</p>
-      <p class="sow-hint">Click or tap any empty spot on this page to sow seeds.</p>
+      <span class="eyebrow" data-en="Recycled seed-paper calendar">Lịch giấy tái chế có chứa hạt giống</span>
+      <h1 data-en="A Calendar That Grows Beyond Time">Một cuốn lịch vượt xa giới hạn của thời gian</h1>
+      <p class="lead" data-en="A sustainable calendar made from recycled paper and embedded with seeds, giving every page a second life.">Một cuốn lịch bền vững được làm từ giấy tái chế và tích hợp hạt giống, mang đến cho mỗi trang giấy một vòng đời thứ hai.</p>
+      <p class="slogan" data-en="Every Ending Is a New Beginning.">Mỗi kết thúc là một khởi đầu mới.</p>
+      <p class="sow-hint" data-en="Click or tap any empty spot on this page to sow seeds.">Nhấn vào bất kỳ chỗ trống nào trên trang để gieo hạt.</p>
       <div class="actions">
-        <a class="btn" href="#about">Explore our story</a>
-        <button class="btn ghost" type="button" id="openBtn">Open the calendar</button>
+        <a class="btn" href="#about" data-en="Explore our story">Khám phá câu chuyện của chúng tôi</a>
       </div>
     </div>
 
@@ -70,23 +73,22 @@
       <svg class="deco f1" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F7F3EA"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="20" r="8"/><circle cx="20" cy="31" r="8"/><circle cx="9" cy="20" r="8"/></g><circle cx="20" cy="20" r="6" fill="#E9B949"/></svg>
       <svg class="deco f2" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F4C9C0"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="20" r="8"/><circle cx="20" cy="31" r="8"/><circle cx="9" cy="20" r="8"/></g><circle cx="20" cy="20" r="6" fill="#F7F3EA"/></svg>
 
-      <div class="cal" id="cal" role="button" tabindex="0" aria-label="Open the calendar" aria-pressed="false">
+      <!-- Month pages 1–11 are added by js/main.js before the cover -->
+      <div class="cal" id="cal" role="button" tabindex="0" aria-label="Mở cuốn lịch" data-en-label="Open the calendar" aria-pressed="false">
         <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="page last" data-month="2" data-seed="sweet mustard green"></div>
+        <div class="page last" data-month="11"></div>
         <svg class="sprout" viewBox="0 0 100 110" aria-hidden="true">
           <ellipse cx="50" cy="104" rx="30" ry="6" fill="#8C6440" opacity=".5"/>
           <path d="M50 104C50 80 48 62 52 40" stroke="#315C45" stroke-width="4" fill="none" stroke-linecap="round"/>
           <path d="M51 58C30 60 16 48 12 28c22-2 36 10 39 30z" fill="#6E9B77"/>
           <path d="M52 44c4-22 22-34 42-32-2 22-20 34-42 32z" fill="#4F7A5C"/>
         </svg>
-        <div class="page flip p2" data-month="1" data-seed="basil"></div>
-        <div class="page flip p1" data-month="0" data-seed="moss rose"></div>
         <div class="page flip cover">
           <div class="brand"><svg class="icon"><use href="#i-sprout"/></svg>Bloom<br>Calendar</div>
-          <small>2027 · Plant every page</small>
+          <small data-en="2027 · Plant every page">2027 · Gieo trồng từng trang giấy</small>
         </div>
       </div>
-      <span class="hint" id="hint">Tap the calendar to open it</span>
+      <span class="hint" id="hint">Nhấn vào cuốn lịch để mở</span>
     </div>
   </div>
 </section>
@@ -95,9 +97,9 @@
 <section class="band-mint" id="about">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">About the product</span>
-      <h2>More Than Just a Calendar.</h2>
-      <p class="lead">BLOOM CALENDAR is a calendar made from recycled paper blended with plant seeds. Instead of ending up as waste once its days are over, every page can be planted and grow into new seedlings.</p>
+      <span class="eyebrow" data-en="About Us">Về chúng tôi</span>
+      <h2 data-en="More Than Just a Calendar.">Không chỉ đơn thuần là một cuốn lịch</h2>
+      <p class="lead" data-en="BLOOM CALENDAR is a calendar made from recycled paper blended with plant seeds. Instead of ending up as waste once its days are over, every page can be planted and grow into new seedlings.">BLOOM CALENDAR là cuốn lịch được làm từ giấy tái chế kết hợp với hạt giống thực vật. Thay vì trở thành rác thải sau khi những ngày tháng trôi qua, mỗi trang giấy đều có thể được gieo trồng để phát triển thành những mầm cây mới.</p>
     </div>
     <div class="about-grid">
       <figure class="shot reveal">
@@ -108,11 +110,11 @@
             <g fill="#BFC4C0"><rect x="128" y="38" width="6" height="20" rx="3"/><rect x="158" y="38" width="6" height="20" rx="3"/><rect x="188" y="38" width="6" height="20" rx="3"/><rect x="218" y="38" width="6" height="20" rx="3"/><rect x="248" y="38" width="6" height="20" rx="3"/></g>
             <path d="M200 150c0-22 14-36 34-36 0 20-14 36-34 36zM200 162c0-16-10-26-26-26 0 16 10 26 26 26z" fill="#A3BFA5"/><path d="M200 175v-28" stroke="#A3BFA5" stroke-width="3"/>
             <text x="200" y="212" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="22" fill="#F2EBDD">Bloom Calendar</text>
-            <text x="200" y="236" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" letter-spacing="3" fill="#A3BFA5">2027</text>
+            <text x="200" y="236" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" letter-spacing="3" fill="#A3BFA5">2027</text>
             <path d="M40 300C70 270 110 275 120 300 90 322 60 320 40 300z" fill="#6E9B77"/>
           </svg>
         </div>
-        <figcaption><b>The finished calendar</b>Recycled paper cover, spiral binding, 12 months.</figcaption>
+        <figcaption data-en="&lt;b&gt;The finished calendar&lt;/b&gt;Recycled paper cover, spiral binding, 12 months."><b>Thành phẩm cuốn lịch</b>Bìa giấy tái chế, đóng gáy lò xo, gồm 12 tháng.</figcaption>
       </figure>
       <figure class="shot reveal">
         <div class="frame">
@@ -124,15 +126,15 @@
             <circle cx="215" cy="175" r="70" fill="none" stroke="#315C45" stroke-width="3" stroke-dasharray="4 7"/>
           </svg>
         </div>
-        <figcaption><b>Seed paper up close</b>The seeds sit right in the paper fibres, where you can see and feel them.</figcaption>
+        <figcaption data-en="&lt;b&gt;Seed paper up close&lt;/b&gt;The seeds sit right in the paper fibres, where you can see and feel them."><b>Cận cảnh giấy hạt giống</b>Những hạt giống được ép trực tiếp vào các sợi giấy, có thể nhìn thấy và cảm nhận bằng tay.</figcaption>
       </figure>
       <figure class="shot reveal">
         <div class="frame">
           <svg viewBox="0 0 400 340" aria-hidden="true">
-            <rect width="400" height="340" fill="#DDEBDD"/>
+            <rect width="400" height="340" fill="#FFFFFF"/>
             <path d="M90 40h220v190l-18 10-20-10-22 12-18-12-20 10-22-10-20 12-22-10-20 8-18-10z" fill="#F2EBDD"/>
             <text x="110" y="78" font-family="Playfair Display, Georgia, serif" font-size="22" fill="#315C45">March</text>
-            <g fill="#56685C" font-family="Poppins, sans-serif" font-size="11">
+            <g fill="#56685C" font-family="Be Vietnam Pro, sans-serif" font-size="11">
               <text x="110" y="110">1</text><text x="140" y="110">2</text><text x="170" y="110">3</text><text x="200" y="110">4</text><text x="230" y="110">5</text><text x="260" y="110">6</text>
               <text x="110" y="136">8</text><text x="140" y="136">9</text><text x="166" y="136">10</text><text x="196" y="136">11</text><text x="226" y="136">12</text><text x="256" y="136">13</text>
             </g>
@@ -142,10 +144,10 @@
             <g><path d="M260 272v-16" stroke="#315C45" stroke-width="3"/><path d="M260 258c-9 0-14-6-14-13 9 0 14 6 14 13zM260 260c8 0 13-6 13-13-8 0-13 6-13 13z" fill="#6E9B77"/></g>
           </svg>
         </div>
-        <figcaption><b>A page after use</b>When the month ends, tear the page off and plant it.</figcaption>
+        <figcaption data-en="&lt;b&gt;A page after use&lt;/b&gt;When the month ends, tear the page off and plant it."><b>Trang giấy sau khi sử dụng</b>Khi tháng kết thúc, hãy xé trang lịch ra và gieo trồng.</figcaption>
       </figure>
     </div>
-    <p class="big-quote reveal">“We don’t just count the days. We create new beginnings.”</p>
+    <p class="big-quote reveal" data-en="“We don’t just count the days. We create new beginnings.”">“Chúng tôi không chỉ đếm những ngày tháng. Chúng tôi tạo nên những khởi đầu mới.”</p>
   </div>
 </section>
 
@@ -153,15 +155,16 @@
 <section id="product">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Product details</span>
-      <h2>What’s inside every page</h2>
+      <span class="eyebrow" data-en="Product details">Thông tin sản phẩm</span>
+      <h2 data-en="What’s inside every page">Bên trong mỗi trang lịch có gì?</h2>
     </div>
     <div class="product">
-      <div class="product-art reveal">
+      <div class="product-media reveal">
+      <div class="product-art">
         <svg viewBox="0 0 400 400" aria-hidden="true">
           <rect width="400" height="400" fill="#DDEBDD"/>
           <rect x="60" y="250" width="280" height="110" rx="10" fill="#C9AE84"/><rect x="60" y="250" width="280" height="22" fill="#B89A6C"/>
-          <text x="200" y="320" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" letter-spacing="4" fill="#6B5233">RECYCLED PAPER BOX</text>
+          <text x="200" y="320" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" letter-spacing="4" fill="#6B5233">RECYCLED PAPER BOX</text>
           <g transform="rotate(-6 200 160)">
             <rect x="105" y="60" width="190" height="230" rx="8" fill="#F2EBDD" stroke="#D8CBB0"/>
             <g fill="#BFC4C0"><rect x="122" y="50" width="6" height="20" rx="3"/><rect x="152" y="50" width="6" height="20" rx="3"/><rect x="182" y="50" width="6" height="20" rx="3"/><rect x="212" y="50" width="6" height="20" rx="3"/><rect x="242" y="50" width="6" height="20" rx="3"/><rect x="272" y="50" width="6" height="20" rx="3"/></g>
@@ -172,23 +175,25 @@
           </g>
         </svg>
       </div>
+        <img class="buy-shot" src="images/calendar.jpg" width="2048" height="1143" loading="lazy" alt="Lịch để bàn Bloom Calendar bằng giấy hạt giống, trang tháng Một 2027" data-en-alt="Bloom Calendar desk calendar in seed paper, open at January 2027">
+      </div>
       <div class="reveal">
         <div class="parts">
-          <div class="part"><svg class="icon"><use href="#i-recycle"/></svg><b>Recycled paper</b><p>Made from paper that has already been used once.</p></div>
-          <div class="part"><svg class="icon"><use href="#i-sprout"/></svg><b>Natural seeds</b><p>Seeds are pressed right into the paper.</p></div>
-          <div class="part"><svg class="icon"><use href="#i-ink"/></svg><b>Soy ink</b><p>Printed with soy-based ink instead of petroleum ink.</p></div>
-          <div class="part"><svg class="icon"><use href="#i-box"/></svg><b>Sustainable packaging</b><p>Minimal plastic, with recycled materials first.</p></div>
+          <div class="part"><svg class="icon"><use href="#i-recycle"/></svg><b data-en="Recycled paper">Giấy tái chế</b><p data-en="Made from paper that has already been used once.">Được sản xuất từ những loại giấy đã qua sử dụng.</p></div>
+          <div class="part"><svg class="icon"><use href="#i-sprout"/></svg><b data-en="Natural seeds">Hạt giống tự nhiên</b><p data-en="Seeds are pressed right into the paper.">Hạt giống được ép trực tiếp vào bên trong giấy.</p></div>
+          <div class="part"><svg class="icon"><use href="#i-ink"/></svg><b data-en="Soy ink">Mực đậu nành</b><p data-en="Printed with soy-based ink instead of petroleum ink.">Sử dụng mực có nguồn gốc từ đậu nành thay vì mực có nguồn gốc từ dầu mỏ.</p></div>
+          <div class="part"><svg class="icon"><use href="#i-box"/></svg><b data-en="Sustainable packaging">Bao bì bền vững</b><p data-en="Minimal plastic, with recycled materials first.">Hạn chế tối đa nhựa, ưu tiên sử dụng các vật liệu tái chế.</p></div>
         </div>
         <table class="specs">
-          <tr><th scope="row">Size</th><td>A5 · 14.8 × 21 cm <span class="tbd">to confirm</span></td></tr>
-          <tr><th scope="row">Pages</th><td>13 pages (1 cover + 12 months) <span class="tbd">to confirm</span></td></tr>
-          <tr><th scope="row">Seed types</th><td>Moss rose (Jan, Apr, Jul, Oct), basil (Feb, May, Aug, Nov), sweet mustard greens (Mar, Jun, Sep, Dec)</td></tr>
-          <tr><th scope="row">Storage</th><td>Keep in a dry place away from moisture and direct sun so the seeds don’t sprout early.</td></tr>
+          <tr><th scope="row" data-en="Size">Kích thước</th><td data-en="A5 · 14.8 × 21 cm">A5 · 14,8 × 21 cm</td></tr>
+          <tr><th scope="row" data-en="Pages">Số trang</th><td data-en="13 pages (1 cover + 12 months)">13 trang (1 bìa + 12 tháng)</td></tr>
+          <tr><th scope="row" data-en="Seed types">Loại hạt giống</th><td data-en="Moss rose (Jan, Apr, Jul, Oct), basil (Feb, May, Aug, Nov), sweet mustard greens (Mar, Jun, Sep, Dec)">Hoa mười giờ (T1, T4, T7, T10), húng quế (T2, T5, T8, T11), cải ngọt (T3, T6, T9, T12)</td></tr>
+          <tr><th scope="row" data-en="Storage">Bảo quản</th><td data-en="Keep in a dry place away from moisture and direct sun so the seeds don’t sprout early.">Để nơi khô ráo, tránh độ ẩm và ánh nắng trực tiếp để hạt không nảy mầm sớm.</td></tr>
         </table>
         <div class="price">
-          <div><small>Basic Calendar</small><strong>89,000 VND</strong></div>
-          <div><small>Class combo · per calendar</small><strong>80,000 VND</strong></div>
-          <a class="btn" href="#contact">Buy now</a>
+          <div><small data-en="Basic Calendar">Lịch tiêu chuẩn</small><strong data-en="89,000 VND">89.000 VNĐ</strong></div>
+          <div><small data-en="Class combo · per calendar">Combo lớp · mỗi cuốn</small><strong data-en="80,000 VND">80.000 VNĐ</strong></div>
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScM-dTrBjd2wR31Hr7DHIPeMMFpihBK5cvBnAmBak4o3dnDiw/viewform" target="_blank" rel="noopener" data-en="Buy now">Mua ngay</a>
         </div>
       </div>
     </div>
@@ -199,9 +204,9 @@
 <section class="band-paper" id="cycle">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">The life cycle</span>
-      <h2>One page, four lives</h2>
-      <p class="lead">Tap each stage to see how the calendar moves through its life cycle.</p>
+      <span class="eyebrow" data-en="The life cycle">Vòng đời sản phẩm</span>
+      <h2 data-en="One page, four lives">Một trang giấy – Bốn vòng đời</h2>
+      <p class="lead" data-en="Tap each stage to see how the calendar moves through its life cycle.">Nhấn vào từng giai đoạn để khám phá cách cuốn lịch trải qua vòng đời của mình.</p>
     </div>
     <div class="cycle">
       <div class="ring reveal">
@@ -213,17 +218,17 @@
           <path d="M34 81.5A36.5 36.5 0 0 1 18.5 66" fill="none" stroke="#A3BFA5" stroke-width="1.2" marker-end="url(#ah)"/>
           <path d="M18.5 34A36.5 36.5 0 0 1 34 18.5" fill="none" stroke="#A3BFA5" stroke-width="1.2" marker-end="url(#ah)"/>
         </svg>
-        <div class="core">Every ending<br>is a new<br>beginning</div>
-        <button class="node n1" type="button" data-i="0" aria-pressed="true"><svg class="icon"><use href="#i-recycle"/></svg>RECYCLE</button>
-        <button class="node n2" type="button" data-i="1" aria-pressed="false"><svg class="icon"><use href="#i-paper"/></svg>CREATE</button>
-        <button class="node n3" type="button" data-i="2" aria-pressed="false"><svg class="icon"><use href="#i-plant"/></svg>PLANT</button>
-        <button class="node n4" type="button" data-i="3" aria-pressed="false"><svg class="icon"><use href="#i-tree"/></svg>GROW</button>
+        <div class="core" data-en="Every ending&lt;br&gt;is a new&lt;br&gt;beginning">Mỗi kết thúc<br>là một<br>khởi đầu mới</div>
+        <button class="node n1" type="button" data-i="0" aria-pressed="true"><svg class="icon"><use href="#i-recycle"/></svg><span data-en="RECYCLE">TÁI CHẾ</span></button>
+        <button class="node n2" type="button" data-i="1" aria-pressed="false"><svg class="icon"><use href="#i-paper"/></svg><span data-en="CREATE">SÁNG TẠO</span></button>
+        <button class="node n3" type="button" data-i="2" aria-pressed="false"><svg class="icon"><use href="#i-plant"/></svg><span data-en="PLANT">GIEO TRỒNG</span></button>
+        <button class="node n4" type="button" data-i="3" aria-pressed="false"><svg class="icon"><use href="#i-tree"/></svg><span data-en="GROW">SINH TRƯỞNG</span></button>
       </div>
       <div class="stage reveal" id="stage" aria-live="polite">
         <div class="art"><svg class="icon" id="stageIcon"><use href="#i-recycle"/></svg></div>
         <span class="num" id="stageNum">01</span>
-        <h3 id="stageTitle">Recycle</h3>
-        <p id="stageText">Old paper is collected and processed into recycled paper pulp.</p>
+        <h3 id="stageTitle">Tái chế</h3>
+        <p id="stageText">Giấy cũ được thu gom và xử lý thành bột giấy tái chế.</p>
       </div>
     </div>
   </div>
@@ -233,14 +238,14 @@
 <section id="benefits">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Why choose Bloom Calendar?</span>
-      <h2>Small paper, real difference</h2>
+      <span class="eyebrow" data-en="Why choose Bloom Calendar?">Lý do lựa chọn Bloom Calendar</span>
+      <h2 data-en="Small paper, real difference">Những trang giấy nhỏ bé, tạo nên sự khác biệt thực sự</h2>
     </div>
     <div class="why">
-      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-globe"/></svg></span><h3>Environmental Protection</h3><p>Reuses paper that has already served its purpose, cutting paper waste and the need for new raw materials.</p></article>
-      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-recycle"/></svg></span><h3>Promoting Recycling</h3><p>Encourages recycling habits and responsible use of resources.</p></article>
-      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-tree"/></svg></span><h3>A Second Life for Paper</h3><p>Instead of becoming waste, the paper becomes a place for seeds to grow.</p></article>
-      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Meaningful Lifestyle</h3><p>Turns checking the date into a daily chance to live a little greener.</p></article>
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-globe"/></svg></span><h3 data-en="Environmental Protection">Bảo vệ môi trường</h3><p data-en="Reuses paper that has already served its purpose, cutting paper waste and the need for new raw materials.">Tái sử dụng những trang giấy đã hoàn thành công dụng, góp phần giảm thiểu rác thải giấy và hạn chế nhu cầu khai thác nguyên liệu thô mới.</p></article>
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-recycle"/></svg></span><h3 data-en="Promoting Recycling">Thúc đẩy tái chế</h3><p data-en="Encourages recycling habits and responsible use of resources.">Khuyến khích hình thành thói quen tái chế và sử dụng tài nguyên một cách có trách nhiệm.</p></article>
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-tree"/></svg></span><h3 data-en="A Second Life for Paper">Vòng đời thứ hai của giấy</h3><p data-en="Instead of becoming waste, the paper becomes a place for seeds to grow.">Thay vì trở thành rác thải, giấy được biến thành môi trường nuôi dưỡng những hạt giống phát triển.</p></article>
+      <article class="reveal"><span class="badge"><svg class="icon"><use href="#i-heart"/></svg></span><h3 data-en="Meaningful Lifestyle">Lối sống ý nghĩa</h3><p data-en="Turns checking the date into a daily chance to live a little greener.">Biến việc xem ngày tháng mỗi ngày thành một cơ hội để sống xanh hơn.</p></article>
     </div>
   </div>
 </section>
@@ -249,31 +254,31 @@
 <section class="band-mint" id="impact">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Our environmental impact</span>
-      <h2>What one calendar changes</h2>
+      <span class="eyebrow" data-en="Our environmental impact">Tác động đến môi trường</span>
+      <h2 data-en="What one calendar changes">Một cuốn lịch có thể tạo nên những thay đổi gì?</h2>
     </div>
     <div class="impact">
       <div class="reveal">
-        <h3><svg class="icon"><use href="#i-leaf"/></svg>Environmental Impact</h3>
+        <h3><svg class="icon"><use href="#i-leaf"/></svg><span data-en="Environmental Impact">Tác động môi trường</span></h3>
         <ul>
-          <li><svg class="icon"><use href="#i-check"/></svg>Less paper thrown away.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>More materials reused.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Greater awareness of protecting natural resources.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>More chances to plant greenery.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Less paper thrown away.">Giảm lượng giấy bị vứt bỏ.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="More materials reused.">Tăng cường tái sử dụng vật liệu.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Greater awareness of protecting natural resources.">Nâng cao nhận thức về việc bảo vệ tài nguyên thiên nhiên.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="More chances to plant greenery.">Tạo thêm cơ hội phủ xanh môi trường thông qua hoạt động trồng cây.</span></li>
         </ul>
       </div>
       <div class="reveal">
-        <h3><svg class="icon"><use href="#i-people"/></svg>Social Impact</h3>
+        <h3><svg class="icon"><use href="#i-people"/></svg><span data-en="Social Impact">Tác động xã hội</span></h3>
         <ul>
-          <li><svg class="icon"><use href="#i-check"/></svg>Builds habits of sorting and recycling waste.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Carries the message of environmental protection to students.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Turns small actions into responsible everyday habits.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Brings the community into green activities.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Builds habits of sorting and recycling waste.">Hình thành thói quen phân loại và tái chế rác thải.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Carries the message of environmental protection to students.">Lan tỏa thông điệp bảo vệ môi trường đến học sinh.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Turns small actions into responsible everyday habits.">Biến những hành động nhỏ thành thói quen sống có trách nhiệm mỗi ngày.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Brings the community into green activities.">Kết nối cộng đồng thông qua các hoạt động sống xanh.</span></li>
         </ul>
       </div>
     </div>
-    <p class="big-quote reveal">“Small actions today can create a greener tomorrow.”</p>
-    <p class="garden-line reveal">You have planted <b id="gardenCount2">0</b> seeds on this page. One Bloom Calendar plants twelve real ones.</p>
+    <p class="big-quote reveal" data-en="“Small actions today can create a greener tomorrow.”">“Những hành động nhỏ hôm nay có thể kiến tạo một ngày mai xanh hơn.”</p>
+    <p class="garden-line reveal"><span data-en="You have planted">Bạn đã gieo</span> <b id="gardenCount2">0</b> <span data-en="seeds on this page. One Bloom Calendar plants twelve real ones.">hạt trên trang này. Mỗi cuốn Bloom Calendar gieo mười hai trang hạt giống thật.</span></p>
   </div>
 </section>
 
@@ -281,22 +286,22 @@
 <section id="plant">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">How to plant</span>
-      <h2>From page to plant in four steps</h2>
+      <span class="eyebrow" data-en="How to plant">Hướng dẫn gieo trồng</span>
+      <h2 data-en="From page to plant in four steps">Từ trang giấy đến mầm cây chỉ với bốn bước</h2>
     </div>
     <ol class="steps">
-      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-tear"/></svg></div><h3>Tear</h3><p>Tear a used calendar page into small pieces.</p></li>
-      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-drop"/></svg></div><h3>Soak</h3><p>Moisten the paper (skip this for moss rose pages).</p></li>
-      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-plant"/></svg></div><h3>Plant</h3><p>Lay the pieces on damp soil, add a thin layer of soil and press gently.</p></li>
-      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-sprout"/></svg></div><h3>Grow</h3><p>Mist it 1–2 times a day until the roots hold the soil.</p></li>
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-tear"/></svg></div><h3 data-en="Tear">Xé giấy</h3><p data-en="Tear a used calendar page into small pieces.">Xé trang lịch đã sử dụng thành những mảnh giấy nhỏ.</p></li>
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-drop"/></svg></div><h3 data-en="Soak">Làm ẩm</h3><p data-en="Moisten the paper (skip this for moss rose pages).">Làm ẩm giấy (bỏ qua bước này đối với những trang giấy chứa hạt hoa mười giờ).</p></li>
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-plant"/></svg></div><h3 data-en="Plant">Gieo trồng</h3><p data-en="Lay the pieces on damp soil, add a thin layer of soil and press gently.">Đặt các mảnh giấy lên lớp đất ẩm, phủ một lớp đất mỏng và nhẹ nhàng ấn xuống.</p></li>
+      <li class="reveal"><div class="pic"><svg class="icon"><use href="#i-sprout"/></svg></div><h3 data-en="Grow">Chăm sóc và phát triển</h3><p data-en="Mist it 1–2 times a day until the roots hold the soil.">Phun sương 1–2 lần mỗi ngày cho đến khi rễ cây bám chắc vào đất.</p></li>
     </ol>
     <div class="journey reveal">
       <details>
-        <summary><span class="btn">Start your green journey <svg class="icon"><use href="#i-arrow"/></svg></span></summary>
+        <summary><span class="btn"><span data-en="Start your green journey">Bắt đầu hành trình sống xanh của bạn</span> <svg class="icon"><use href="#i-arrow"/></svg></span></summary>
         <div class="guide">
-          <p><b>Step 1 · Prepare:</b> tear the page into squares of about 3–4 cm and moisten them as your seed type needs. Do not soak moss rose pages.</p>
-          <p><b>Step 2 · Sow:</b> lay the pieces on loose soil in a pot that is already watered. Cover with a thin layer of soil (no soil for moss rose) and press gently so the paper touches the ground.</p>
-          <p><b>Step 3 · Keep moist:</b> mist the pot 1–2 times a day instead of pouring water, which can wash the seeds away. Keep the paper soft and damp until the seedlings root into the soil.</p>
+          <p data-en="&lt;b&gt;Step 1 · Prepare:&lt;/b&gt; tear the page into squares of about 3–4 cm and moisten them as your seed type needs. Do not soak moss rose pages."><b>Bước 1 · Chuẩn bị:</b> xé trang giấy thành những mảnh vuông có kích thước khoảng 3–4 cm và làm ẩm tùy theo yêu cầu của từng loại hạt giống. Không ngâm giấy chứa hạt hoa mười giờ.</p>
+          <p data-en="&lt;b&gt;Step 2 · Sow:&lt;/b&gt; lay the pieces on loose soil in a pot that is already watered. Cover with a thin layer of soil (no soil for moss rose) and press gently so the paper touches the ground."><b>Bước 2 · Gieo trồng:</b> đặt các mảnh giấy lên lớp đất tơi xốp trong chậu đã được tưới nước. Phủ một lớp đất mỏng lên trên (không phủ đất đối với giấy chứa hạt hoa mười giờ) và nhẹ nhàng ấn xuống để giấy tiếp xúc với mặt đất.</p>
+          <p data-en="&lt;b&gt;Step 3 · Keep moist:&lt;/b&gt; mist the pot 1–2 times a day instead of pouring water, which can wash the seeds away. Keep the paper soft and damp until the seedlings root into the soil."><b>Bước 3 · Duy trì độ ẩm:</b> phun sương lên chậu 1–2 lần mỗi ngày thay vì tưới trực tiếp để tránh làm trôi hạt giống. Giữ cho giấy luôn mềm và ẩm cho đến khi rễ cây bắt đầu bám vào đất.</p>
         </div>
       </details>
     </div>
@@ -310,35 +315,45 @@
     <div class="foot">
       <div>
         <a class="logo" href="#home"><svg class="icon"><use href="#i-sprout"/></svg>BLOOM CALENDAR</a>
-        <h2>Let your days grow into something green.</h2>
+        <h2 data-en="Let your days grow into something green.">Hãy để những ngày tháng của bạn nảy mầm thành màu xanh.</h2>
         <div class="actions" style="margin-top:24px">
-          <button class="btn" type="button" id="buyBtn">Buy now · 89,000 VND</button>
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScM-dTrBjd2wR31Hr7DHIPeMMFpihBK5cvBnAmBak4o3dnDiw/viewform" target="_blank" rel="noopener" data-en="Buy now · 89,000 VND">Mua ngay · 89.000 VNĐ</a>
         </div>
-        <p class="note" id="buyNote" aria-live="polite"></p>
       </div>
       <dl>
-        <div><dt>Address</dt><dd>593 Binh Duong Boulevard, Thu Dau Mot Ward, Ho Chi Minh City</dd></div>
+        <div><dt data-en="Address">Địa chỉ</dt><dd data-en="593 Binh Duong Boulevard, Thu Dau Mot Ward, Ho Chi Minh City">593 Đại lộ Bình Dương, phường Thủ Dầu Một, Thành phố Hồ Chí Minh</dd></div>
         <div><dt>Email</dt><dd><a href="mailto:quannguyenhoang2104@gmail.com">quannguyenhoang2104@gmail.com</a></dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+84819184399">0819 184 399</a></dd></div>
+        <div><dt data-en="Phone">Điện thoại</dt><dd><a href="tel:+84819184399">0819 184 399</a></dd></div>
       </dl>
       <div>
-        <dl><div><dt>Follow us</dt></div></dl>
+        <dl><div><dt data-en="Follow us">Theo dõi chúng tôi</dt></div></dl>
         <div class="socials" style="margin-top:12px">
-          <a href="#contact">Facebook</a><a href="#contact">Instagram</a><a href="#contact">TikTok</a>
+          <a href="https://www.facebook.com/share/1FkBCfWqdq/" target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
     </div>
-    <p class="copy">© 2027 Bloom Calendar · Every Ending Is a New Beginning.</p>
+    <p class="copy" data-en="© 2027 Bloom Calendar · Every Ending Is a New Beginning.">© 2027 Bloom Calendar · Mỗi kết thúc là một khởi đầu mới.</p>
   </div>
 </footer>
 
 <div class="tally" aria-live="polite">
-  <span><b id="gardenCount">0</b><span class="tally-label"> plants in your garden</span></span>
-  <button type="button" id="gardenSow">Sow</button>
-  <button type="button" id="gardenClear">Clear</button>
+  <span><b id="gardenCount">0</b><span class="tally-label" data-en=" plants in your garden"> cây trong khu vườn của bạn</span></span>
+  <button type="button" id="gardenSow" data-en="Sow">Gieo</button>
+  <button type="button" id="gardenClear" data-en="Clear">Xoá</button>
 </div>
 
-<button class="top" id="toTop" type="button" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
+<!-- Growing plant: stem and leaves follow scroll progress -->
+<svg class="grower" viewBox="0 0 64 240" aria-hidden="true">
+  <path id="stem" d="M32 226C28 190 37 160 32 125S27 60 32 24" fill="none" stroke="#315C45" stroke-width="3" stroke-linecap="round"/>
+  <path class="leaf r" data-at=".15" d="M33 196c8-12 20-14 28-10-6 11-17 14-28 10z" fill="#6E9B77"/>
+  <path class="leaf lft" data-at=".32" d="M33 160c-8-12-20-14-29-10 6 11 18 14 29 10z" fill="#4F7A5C"/>
+  <path class="leaf r" data-at=".5" d="M32 122c8-12 20-14 28-10-6 11-17 14-28 10z" fill="#6E9B77"/>
+  <path class="leaf lft" data-at=".68" d="M31 84c-8-12-20-14-28-10 6 11 17 14 28 10z" fill="#4F7A5C"/>
+  <g class="bloom" data-at=".9"><g fill="#F7F3EA"><circle cx="32" cy="14" r="7"/><circle cx="42" cy="24" r="7"/><circle cx="32" cy="34" r="7"/><circle cx="22" cy="24" r="7"/></g><circle cx="32" cy="24" r="5" fill="#E9B949"/></g>
+  <path d="M14 226h36l-4 14H18z" fill="#A97C52"/>
+</svg>
+
+<button class="top" id="toTop" type="button" aria-label="Lên đầu trang" data-en-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
 
 <script src="js/main.js"></script>
 <script src="js/garden.js"></script>

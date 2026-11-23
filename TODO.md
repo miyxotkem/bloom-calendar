@@ -4,10 +4,10 @@ Danh sách những thứ còn thiếu hoặc nên cải tiến trên website. L�
 
 ## 1. Thông tin sản phẩm cần xác nhận
 
-Các mục dưới đây đang là số liệu tạm. Trên web, mục nào có nhãn **"to confirm"** là đang dùng số tạm.
+Các mục dưới đây đang là số liệu tạm.
 
-- [ ] **Kích thước giấy:** đang ghi tạm `A5 · 14.8 × 21 cm`.
-- [ ] **Số trang:** đang ghi tạm `13 trang (1 bìa + 12 tháng)`.
+- [x] **Kích thước giấy:** đang ghi tạm `A5 · 14.8 × 21 cm`.
+- [x] **Số trang:** đang ghi tạm `13 trang (1 bìa + 12 tháng)`.
 - [ ] **Loại hạt giống:** đang ghi tạm `Basil, microgreens, marigold`.
 - [ ] **Loại hạt theo từng tháng:** mỗi trang lịch trong hiệu ứng mở lịch đang ghi một loại hạt (tháng 1 húng quế, tháng 2 cải mầm, tháng 3 cúc vạn thọ). Cần chốt tháng nào đi với hạt gì, hay mọi trang dùng chung một loại.
 - [ ] **Năm của lịch:** đang để 2027.
@@ -22,7 +22,7 @@ Các mục dưới đây đang là số liệu tạm. Trên web, mục nào có 
 - [ ] **Email:** `khongcoemail@gmail.com` là placeholder.
 - [ ] **Số điện thoại:** `123456789` là placeholder.
 - [ ] **Địa chỉ:** đang ghi `593 Binh Duong Boulevard`. Cần thêm phường, thành phố, hoặc ghi rõ đây là địa chỉ trường hay địa chỉ cửa hàng.
-- [ ] **Mạng xã hội:** các nút Facebook, Instagram, TikTok chưa trỏ tới trang thật.
+- [x] **Mạng xã hội:** chỉ giữ Facebook, đã trỏ tới trang thật; bỏ Instagram, TikTok.
 - [ ] **Tên thương hiệu:** thống nhất viết **BLOOM CALENDAR** ở mọi nơi (tài liệu gốc có chỗ ghi "CALENDER", "CALEBDER").
 
 ## 3. Hình ảnh

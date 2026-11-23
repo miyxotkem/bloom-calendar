@@ -12,21 +12,20 @@ Landing page for a recycled seed-paper calendar. Student project.
 ## Design
 
 - Colors come from the CSS variables in `css/style.css` (`--forest`, `--sage`, `--mint`, `--paper`, `--ink`, `--muted`, `--line`). Do not invent new colors.
-- Fonts: Playfair Display for headings, Poppins for body text. Both are already loaded.
+- Fonts: Playfair Display for headings, Be Vietnam Pro for body text (Poppins has no Vietnamese glyphs). Both are already loaded.
 - Single light theme by brand choice. Respect `prefers-reduced-motion`.
 - The layout must work at 375px wide with no horizontal scroll.
 
 ## Language
 
-- Text shown on the website is English.
+- Text shown on the website is Vietnamese by default, with an EN toggle in the header. Vietnamese is written in `index.html`; English goes in the `data-en` (and `data-en-label`, `data-en-alt`) attribute of the same element. Strings built in JS live in the `T` object in `js/main.js`. Every new text needs both languages.
 - Project docs (`TODO.md`, plans in `docs/`) are Vietnamese.
 - Brand name is always written `BLOOM CALENDAR` / `Bloom Calendar`.
 
 ## Checking work
 
-- There are no automated tests. Before every commit, open the page in a browser and check: no console errors, the existing interactions still work (calendar open, life-cycle buttons, "Start your green journey", Buy now, back to top), and the 375px layout.
+- There are no automated tests. Before every commit, open the page in a browser and check: no console errors, the existing interactions still work (calendar page turning, language toggle, life-cycle buttons, "Start your green journey", Buy now, back to top), and the 375px layout.
 - If you could not run a browser check, say so in your final message instead of claiming it passed.
-- Product numbers marked "to confirm" are placeholders. Do not change them unless asked.
 
 ## Git
 
