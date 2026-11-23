@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom Calendar Demos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root { --white: #FFFFFF; --mint: #DDEBDD; --sage: #A3BFA5; --forest: #315C45; --paper: #F2EBDD; --ink: #23352A; --muted: #4F6156; color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--white); color: var(--ink); font: 16px/1.7 "Poppins", system-ui, sans-serif; }
+::selection { background: var(--sage); color: #10241A; }
+:focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: clamp(48px, 8vw, 96px) max(16px, 4vw); display: grid; gap: 48px; }
+h1 { font-family: "Playfair Display", Georgia, serif; color: var(--forest); font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.05; margin: 0 0 14px; text-wrap: balance; }
+header p { color: var(--muted); max-width: 58ch; margin: 0; }
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--mint); }
+li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; padding: 28px 4px; border-bottom: 1px solid var(--mint); text-decoration: none; color: inherit; transition: background .3s, padding .4s cubic-bezier(.16,1,.3,1); }
+li a:hover { background: var(--paper); padding-inline: 20px; }
+li h2 { font-family: "Playfair Display", Georgia, serif; color: var(--forest); font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; font-weight: 500; }
+li p { margin: 0; color: var(--muted); max-width: 62ch; }
+li .tech { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: .8rem; color: var(--forest); text-align: right; }
+@media (max-width: 640px) { li a { grid-template-columns: 1fr; } li .tech { grid-column: 1; grid-row: auto; text-align: left; } }
+footer a { color: var(--forest); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Three ways to make Bloom Calendar unforgettable</h1>
+    <p>Short demos of each direction. They show the one signature moment, not the full site. Pick the one that feels most like the brand.</p>
+  </header>
+  <ol>
+    <li><a href="plant-a-page.html"><h2>Plant a Page</h2><p>Drag to tear today’s real page, watch it fall into a pot, and come back each day as it grows. Includes a shareable birth-month seed card and a web address for every paper page.</p><span class="tech">Canvas 2D · SVG<br>All browsers</span></a></li>
+    <li><a href="living-year.html"><h2>The Living Year</h2><p>A scroll-driven film. Twelve months tear off one by one, fall to the soil and grow into twelve different plants while the seasons change behind them.</p><span class="tech">Scroll-linked JS<br>All browsers</span></a></li>
+    <li><a href="seed-garden.html"><h2>Seed Garden</h2><p>The whole page is soil. Click or tap anywhere to sow seeds that sprout and sway where they land, and your garden is still there when you return.</p><span class="tech">Canvas 2D<br>All browsers</span></a></li>
+  </ol>
+  <footer><a href="../index.html">Back to the current site</a></footer>
+</div>
+</body>
+</html>

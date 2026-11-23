@@ -17,12 +17,10 @@ npx serve .
 ```
 index.html      8 sections: Home, About, Product, Life Cycle, Benefits, Impact, How to Plant, Contact
 css/style.css   colors, fonts and layout
-js/main.js      calendar flip, life-cycle tabs, scroll reveal, growing plant, back-to-top
+js/main.js      calendar flip, life-cycle tabs, scroll reveal, back-to-top
+js/garden.js    Seed Garden: click anywhere to sow seeds that grow and stay
 ```
 
 ## Still to do
 
-- Replace the SVG illustrations with real product photos.
-- Confirm the size, page count and seed types (marked "to confirm").
-- Point the Buy now button and social links at real pages.
-- Replace the placeholder email and phone number.
+See [TODO.md](TODO.md): details to confirm, photos, missing features and improvements.
