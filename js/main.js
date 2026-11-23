@@ -141,11 +141,32 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 // Anchor jumps clear the sticky header, whose height changes when the menu wraps to its own row
 const header = document.querySelector('header');
-function fitHeader() { document.documentElement.style.scrollPaddingTop = header.offsetHeight + 'px'; }
+function fitHeader() {
+  document.documentElement.style.scrollPaddingTop = header.offsetHeight + 'px';
+  document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px'); // desktop sections fill the screen below it
+}
 addEventListener('resize', fitHeader);
 fitHeader();
 onScroll();
-toTop.addEventListener('click', () => scrollTo({ top: 0 }));
+
+// Menu tabs: jump straight to the section inside a view transition, so the change reads as one slide instead of a long scroll.
+// Browsers without view transitions, and reduced motion, keep the normal anchor scroll.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function goTo(target, hash) {
+  if (!document.startViewTransition || reduceMotion.matches) return false;
+  document.documentElement.dataset.dir = target.getBoundingClientRect().top < 0 ? 'up' : 'down';
+  document.startViewTransition(() => {
+    target.scrollIntoView({ behavior: 'instant' });
+    lastY = scrollY; header.classList.remove('hide'); // keep the header: the section is sized to sit right under it
+    if (hash) history.pushState(null, '', hash);
+  });
+  return true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const target = a.hash.length > 1 && document.querySelector(a.hash);
+  if (target && goTo(target, a.hash)) e.preventDefault();
+}));
+toTop.addEventListener('click', () => goTo(document.getElementById('home')) || scrollTo({ top: 0 }));
 
 // Active menu tab: a pill slides under the link of the section being read
 const navUl = document.querySelector('nav ul'), navLinks = [...navUl.querySelectorAll('a')];
