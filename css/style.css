@@ -118,16 +118,14 @@ nav a[aria-current]:hover { background: transparent; color: var(--white); }
 .shot { display: grid; gap: 14px; margin: 0; align-content: start; }
 .shot .frame { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3.4; max-width: 100%; background: var(--white); }
 .shot .frame > * { width: 100%; height: 100%; display: block; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
-.shot:hover .frame > *, .product-art:hover > * { transform: scale(1.06); }
+.shot:hover .frame > * { transform: scale(1.06); }
 .shot figcaption { font-size: .92rem; color: var(--muted); }
 .shot figcaption b { display: block; color: var(--forest); font-weight: 600; }
 .big-quote { margin-top: 56px; text-align: center; font-family: var(--font-display); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--forest); text-wrap: balance; }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } }
 
 /* Product */
-.product { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
-.product-art { border-radius: 24px; overflow: hidden; background: var(--mint); aspect-ratio: 1; max-width: 100%; }
-.product-art > * { width: 100%; height: 100%; display: block; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
+.product { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 64px); align-items: start; }
 .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
 .part { display: grid; gap: 6px; padding: 18px; border-radius: 16px; background: var(--white); border: 1px solid var(--line); }
 .part .icon { color: var(--forest); width: 28px; height: 28px; }
@@ -137,13 +135,15 @@ nav a[aria-current]:hover { background: transparent; color: var(--white); }
 .specs th { text-align: left; font-weight: 500; color: var(--muted); padding: 10px 16px 10px 0; width: 42%; vertical-align: top; }
 .specs td { padding: 10px 0; }
 .specs tr + tr { border-top: 1px solid var(--line); }
-.product-media { display: grid; gap: 24px; }
+.seed-list { list-style: none; margin: 0; padding: 0; columns: 2 11em; column-gap: 16px; }
+.seed-list li { break-inside: avoid; }
+.product-media { grid-row: span 2; }
 .buy-shot { display: block; width: 100%; height: auto; border-radius: 24px; }
 .price { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding: 20px 22px; border-radius: 18px; background: var(--forest); color: var(--white); }
 .price small { display: block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sage); }
 .price strong { font-family: var(--font-display); font-size: 2rem; font-variant-numeric: tabular-nums; }
 .price .btn { background: var(--paper); border-color: var(--paper); color: var(--forest); }
-@media (max-width: 860px) { .product { grid-template-columns: 1fr; } .product-media { max-width: 480px; } }
+@media (max-width: 860px) { .product { grid-template-columns: 1fr; grid-template-rows: none; } .product-media { max-width: 480px; grid-row: auto; margin-bottom: 32px; } }
 @media (max-width: 460px) { .parts { grid-template-columns: 1fr; } }
 
 /* Life cycle */
@@ -282,22 +282,24 @@ main > section > .wrap { position: relative; z-index: 2; }
   @media (min-width: 1260px) { .meadow.left { left: 76px; } } /* clear of the scroll plant's pot */
   .hero .actions { margin-top: 0; justify-content: flex-start; }
   .hero .actions .btn { width: min(100%, 17.5rem); justify-content: center; text-wrap: balance; letter-spacing: .06em; font-size: .84rem; padding-inline: 20px; }
-  /* full-screen sections reach the bottom edge, so the garden counter moves from the centre to beside the back-to-top leaf */
-  .tally { left: auto; transform: none; right: calc(max(20px, calc(env(safe-area-inset-right, 0px) + 12px)) + 68px); }
   /* About */
   .shot .frame { aspect-ratio: auto; height: clamp(160px, 28svh, 300px); }
   /* Product */
-  .product { grid-template-columns: .8fr 1.2fr; align-items: center; }
-  .product-media { gap: 16px; }
-  .product-art { aspect-ratio: auto; height: clamp(150px, 30svh, 320px); }
-  .buy-shot { height: clamp(150px, 30svh, 320px); object-fit: cover; }
+  #product { padding-block: 14px 72px; } /* bottom room for the floating garden counter */
+  #product .head { margin-bottom: 14px; }
+  /* price sits under the photo so the specs keep their type size and still fit one screen */
+  .product { grid-template-columns: .8fr 1.2fr; grid-template-rows: 1fr auto; }
+  .product-media { grid-row: 1; align-self: stretch; }
+  .product > :nth-child(2) { grid-area: 1 / 2 / span 2; align-self: center; }
+  .price { grid-area: 2 / 1; }
+  .buy-shot { height: 0; min-height: 100%; object-fit: cover; object-position: 45%; } /* fills the space beside the specs without adding height */
   .parts { gap: 10px; margin-bottom: 16px; }
-  .part { padding: 12px 14px; gap: 2px 10px; grid-template-columns: auto 1fr; align-items: center; }
+  .part { padding: 10px 14px; gap: 2px 10px; grid-template-columns: auto 1fr; align-items: center; }
   .part .icon { width: 24px; height: 24px; }
   .part p { grid-column: 1 / -1; font-size: .84rem; line-height: 1.45; }
   .specs { font-size: .86rem; line-height: 1.5; }
-  .specs th { width: 30%; }
-  .specs th, .specs td { padding-block: 6px; }
+  .specs th { width: 23%; }
+  .specs th, .specs td { padding-block: 5px; }
   .price { margin-top: clamp(10px, 1.8svh, 16px); padding: clamp(10px, 1.6svh, 14px) 20px; }
   .parts { margin-bottom: clamp(8px, 1.8svh, 16px); }
   /* Life cycle, steps */

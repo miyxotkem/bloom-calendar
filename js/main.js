@@ -5,7 +5,7 @@ const T = {
   vi: {
     months: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
     dow: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
-    seeds: ['hoa mười giờ', 'húng quế', 'cải ngọt'],
+    seeds: ['hoa cúc lá nhám', 'hoa sao nhái', 'hoa dừa cạn', 'rau mầm cải ngọt', 'cỏ xạ hương', 'cải thìa', 'kinh giới', 'tía tô', 'rau dền', 'cải cúc', 'hoa mười giờ', 'hoa cúc vạn thọ lùn'],
     seedline: s => `Trang này chứa hạt ${s}`,
     hint: ['Nhấn vào cuốn lịch để mở', 'Nhấn để lật sang tháng sau', 'Nhấn lần nữa để gấp lịch'],
     stages: [
@@ -19,7 +19,7 @@ const T = {
   en: {
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     dow: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
-    seeds: ['moss rose', 'basil', 'sweet mustard green'],
+    seeds: ['zinnia', 'cosmos', 'periwinkle', 'sweet mustard microgreen', 'thyme', 'bok choy', 'Vietnamese balm', 'perilla', 'amaranth', 'crown daisy', 'moss rose', 'dwarf marigold'],
     seedline: s => `This page holds ${s} seeds`,
     hint: ['Tap the calendar to open it', 'Tap to turn to the next month', 'Tap again to close it'],
     stages: [
@@ -54,7 +54,7 @@ function renderPages() {
     cells += '<span></span>'.repeat(offset);
     for (let d = 1; d <= total; d++) cells += `<span${(offset + d) % 7 === 0 ? ' class="sun"' : ''}>${d}</span>`;
     p.innerHTML = `<div class="month"><b>${t.months[m]}</b><span>2027</span></div><div class="days">${cells}</div>
-      <div class="seedline"><svg class="icon"><use href="#i-sprout"/></svg>${t.seedline(t.seeds[m % 3])}</div>`;
+      <div class="seedline"><svg class="icon"><use href="#i-sprout"/></svg>${t.seedline(t.seeds[m])}</div>`;
   });
 }
 function renderHint() {

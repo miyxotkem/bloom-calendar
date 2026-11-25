@@ -8,8 +8,8 @@ Các mục dưới đây đang là số liệu tạm.
 
 - [x] **Kích thước giấy:** đang ghi tạm `A5 · 14.8 × 21 cm`.
 - [x] **Số trang:** đang ghi tạm `13 trang (1 bìa + 12 tháng)`.
-- [ ] **Loại hạt giống:** đang ghi tạm `Basil, microgreens, marigold`.
-- [ ] **Loại hạt theo từng tháng:** mỗi trang lịch trong hiệu ứng mở lịch đang ghi một loại hạt (tháng 1 húng quế, tháng 2 cải mầm, tháng 3 cúc vạn thọ). Cần chốt tháng nào đi với hạt gì, hay mọi trang dùng chung một loại.
+- [x] **Loại hạt giống:** 12 tháng, 12 loại hạt; tỉ lệ nảy mầm 50–75% tùy điều kiện thời tiết.
+- [x] **Loại hạt theo từng tháng:** T1 hoa cúc lá nhám, T2 hoa sao nhái, T3 hoa dừa cạn, T4 rau mầm cải ngọt, T5 cỏ xạ hương, T6 cải thìa, T7 kinh giới, T8 tía tô, T9 rau dền, T10 cải cúc, T11 hoa mười giờ, T12 hoa cúc vạn thọ lùn.
 - [ ] **Năm của lịch:** đang để 2027.
 - [ ] **Giá:** mới có gói Basic Calendar 89,000 VND. Có thêm gói khác không (Premium, combo, bán sỉ)?
 - [ ] **Mực in:** đang ghi chung chung là "eco-friendly ink". Nên nêu rõ loại mực (ví dụ mực gốc đậu nành) để lời giới thiệu có cơ sở.
