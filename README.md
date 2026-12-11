@@ -4,7 +4,7 @@
 
 Landing page for Bloom Calendar, a calendar made from recycled paper embedded with seeds. When a month ends, the page can be planted.
 
-A class project by A2 K30, Hung Vuong High School for the Gifted (THPT Chuyên Hùng Vương), Ho Chi Minh City.
+Built for class A2 K30 at Hung Vuong High School for the Gifted (THPT Chuyên Hùng Vương), Ho Chi Minh City.
 
 **Live site:** https://bloom-calendar-chv.pages.dev/
 
