@@ -25,7 +25,6 @@ index.html      8 sections: Home, About, Product, Life Cycle, Benefits, Impact, 
 css/style.css   colors, fonts and layout
 js/main.js      calendar flip, life-cycle tabs, language toggle, scroll reveal, back-to-top
 js/garden.js    Seed Garden: click anywhere to sow seeds that grow and stay
-demos/          early design directions, not part of the site
 ```
 
 ## Still to do
