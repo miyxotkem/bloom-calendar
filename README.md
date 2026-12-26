@@ -69,10 +69,6 @@ bloom-calendar/
 - **The dates are real.** Each month is worked out from the 2027 calendar, not typed in by hand.
 - **The garden stays with you.** Your plants are saved in your own browser and aren't sent anywhere.
 
-## What's next
-
-Photos of the real calendar, a better menu on phones and more ways to play with the page. The full list is in [TODO.md](TODO.md).
-
 ## Questions and ideas
 
 Found a bug or have a suggestion? [Open an issue](https://github.com/miyxotkem/bloom-calendar/issues).
