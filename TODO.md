@@ -11,19 +11,19 @@ Các mục dưới đây đang là số liệu tạm.
 - [x] **Loại hạt giống:** 12 tháng, 12 loại hạt; tỉ lệ nảy mầm 50–75% tùy điều kiện thời tiết.
 - [x] **Loại hạt theo từng tháng:** T1 hoa cúc lá nhám, T2 hoa sao nhái, T3 hoa dừa cạn, T4 rau mầm cải ngọt, T5 cỏ xạ hương, T6 cải thìa, T7 kinh giới, T8 tía tô, T9 rau dền, T10 cải cúc, T11 hoa mười giờ, T12 hoa cúc vạn thọ lùn.
 - [ ] **Năm của lịch:** đang để 2027.
-- [ ] **Giá:** mới có gói Basic Calendar 89,000 VND. Có thêm gói khác không (Premium, combo, bán sỉ)?
-- [ ] **Mực in:** đang ghi chung chung là "eco-friendly ink". Nên nêu rõ loại mực (ví dụ mực gốc đậu nành) để lời giới thiệu có cơ sở.
-- [ ] **Bao bì:** xác nhận hộp thật sự không dùng nhựa trước khi ghi "plastic-free".
+- [x] **Giá:** chỉ bán gói Basic Calendar 89,000 VND.
+- [x] **Mực in:** mực đậu nành, đã ghi rõ trên web.
+- [x] **Bao bì:** không ghi "plastic-free" nữa, đã đổi thành hạn chế tối đa nhựa và ưu tiên vật liệu tái chế.
 - [ ] **Hướng dẫn bảo quản:** đang là câu chung, cần kiểm tra lại theo loại hạt thật.
 - [ ] **Hướng dẫn gieo chi tiết:** ngâm 1–2 giờ, phủ đất 0.5 cm, nảy mầm sau 5–10 ngày đều là số mẫu. Cần đối chiếu với từng loại hạt.
 
 ## 2. Thông tin liên hệ cần thay
 
-- [ ] **Email:** `khongcoemail@gmail.com` là placeholder.
-- [ ] **Số điện thoại:** `123456789` là placeholder.
-- [ ] **Địa chỉ:** đang ghi `593 Binh Duong Boulevard`. Cần thêm phường, thành phố, hoặc ghi rõ đây là địa chỉ trường hay địa chỉ cửa hàng.
+- [x] **Email:** đã thay bằng email thật.
+- [x] **Số điện thoại:** đã thay bằng số thật.
+- [x] **Địa chỉ:** đã ghi đủ phường và thành phố.
 - [x] **Mạng xã hội:** chỉ giữ Facebook, đã trỏ tới trang thật; bỏ Instagram, TikTok.
-- [ ] **Tên thương hiệu:** thống nhất viết **BLOOM CALENDAR** ở mọi nơi (tài liệu gốc có chỗ ghi "CALENDER", "CALEBDER").
+- [x] **Tên thương hiệu:** đã viết thống nhất **BLOOM CALENDAR** trên web.
 
 ## 3. Hình ảnh
 
@@ -41,24 +41,24 @@ Hiện mọi hình đều là minh hoạ vẽ bằng SVG. Cần chụp hoặc th
 
 ## 4. Chức năng còn thiếu
 
-- [ ] **Nút Buy now:** chưa dẫn đi đâu, hiện chỉ báo "Draft". Cần chọn nơi nhận đơn: Shopee, Google Form, Zalo, hoặc form đặt hàng riêng.
+- [x] **Nút Buy now:** đã dẫn tới Google Form đặt hàng.
 - [ ] **Start your green journey:** hiện chỉ mở rộng một đoạn hướng dẫn ngắn. Có thể làm thành trang hướng dẫn chi tiết riêng như tài liệu gợi ý.
 - [ ] **Form liên hệ:** hiện chỉ hiển thị email và số điện thoại.
-- [ ] **Favicon** (icon trên tab trình duyệt).
+- [x] **Favicon** (icon trên tab trình duyệt).
 - [ ] **Ảnh xem trước khi chia sẻ link** (Open Graph) lên Facebook, Zalo, Messenger.
 
 ## 5. Giao diện và trải nghiệm
 
 - [ ] **Menu trên điện thoại:** hiện các mục nằm thành một hàng phải cuộn ngang. Nên đổi thành nút menu (hamburger).
 - [ ] **Hero trên laptop màn hình thấp:** hình nằm trên cùng nên tiêu đề có thể bị đẩy xuống gần mép dưới. Cân nhắc thu nhỏ hình.
-- [ ] **Hiệu ứng mở lịch:** hiện chỉ lật 3 trang. Có thể thêm trang hoặc thêm âm thanh lật giấy.
+- [x] **Hiệu ứng mở lịch:** đã lật được đủ 12 tháng.
 - [x] **Cây lớn dần khi cuộn:** chỉ hiện trên màn hình rộng từ 1260px trở lên. Cần tìm vị trí khác để màn hình nhỏ cũng thấy (đã thay bằng Seed Garden).
 - [ ] **Độ tương phản:** kiểm tra lại chữ trên nút màu xanh sage cho người khó nhìn.
 - [ ] **Thử trên thiết bị thật:** chưa ai mở thử trên điện thoại, Safari (iPhone) và các trình duyệt khác.
 
 ## 6. Đưa website lên mạng
 
-- [ ] **Chọn nơi deploy:** repo đang private nên GitHub Pages cần gói trả phí. Các lựa chọn miễn phí: chuyển repo sang public, hoặc deploy lên Vercel hay Netlify.
+- [x] **Chọn nơi deploy:** đã đưa lên Cloudflare Pages: https://bloom-calendar-chv.pages.dev/
 - [ ] **Tên miền riêng** (tuỳ chọn), ví dụ `bloomcalendar.vn`.
 - [ ] **SEO:** viết lại tiêu đề và mô tả trang cho Google.
 - [ ] **Đo lượt truy cập:** Google Analytics hoặc Vercel Analytics.
@@ -95,4 +95,4 @@ Chỉ nên chọn 2–3 hiệu ứng làm thật kỹ, tránh làm hết khiến
 - [ ] **Mục cảm nhận khách hàng** (khi đã có khách thật).
 - [ ] **Mục FAQ**: "Hạt có nảy mầm thật không?", "Giữ lịch được bao lâu?", ...
 - [ ] **Bộ đếm số cây đã được gieo** từ lịch.
-- [ ] **Nút chuyển ngôn ngữ EN / VI.**
+- [x] **Nút chuyển ngôn ngữ EN / VI.**
